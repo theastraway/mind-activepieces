@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build, lint, test and bundle inside the pinned Activepieces monorepo
+        run: bash scripts/build.sh
+      - name: Pack check
+        working-directory: dist
+        run: npm pack --dry-run
+
+  live-smoke:
+    # Validates the bundled piece against the real MIND API when a test account key is set.
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Live smoke test
+        env:
+          MIND_TEST_API_KEY: ${{ secrets.MIND_TEST_API_KEY }}
+        run: |
+          if [ -z "$MIND_TEST_API_KEY" ]; then echo "MIND_TEST_API_KEY not set, skipping"; exit 0; fi
+          bash scripts/build.sh
+          node -e 'require("./dist").mind.auth.validate({ auth: process.env.MIND_TEST_API_KEY, server: {} }).then((r) => { console.log(r); if (!r.valid) process.exit(1) })'

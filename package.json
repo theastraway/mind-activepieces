@@ -1,0 +1,44 @@
+{
+  "name": "@astramindapp/piece-mind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIND piece for Activepieces: query memory, save private entries, load context, create to-dos, list projects, and a New To-do trigger.",
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "mind",
+    "memory",
+    "agent-memory",
+    "knowledge-graph",
+    "ai",
+    "automation"
+  ],
+  "homepage": "https://github.com/theastraway/mind-activepieces#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-activepieces.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-activepieces/issues"
+  },
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "dependencies": {
+    "@activepieces/pieces-common": "workspace:*",
+    "@activepieces/pieces-framework": "workspace:*",
+    "@activepieces/core-piece-types": "workspace:*",
+    "@activepieces/core-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "tslib": "2.6.2",
+    "vitest": "5.0.5"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  }
+}
