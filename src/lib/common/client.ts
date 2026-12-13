@@ -10,7 +10,7 @@ async function request<T>({ apiKey, method, path, body, query }: MindRequest): P
     const response = await httpClient.sendRequest<T>({
       method,
       url: `${MIND_BASE_URL}${path}`,
-      headers: { 'X-API-Key': apiKey, Accept: 'application/json' },
+      headers: { 'X-API-Key': apiKey, Accept: 'application/json', [MIND_CLIENT_HEADER]: MIND_CLIENT },
       queryParams,
       body,
     });
@@ -110,6 +110,9 @@ function clampTokens(value: number): number {
 export const mindClient = { request, queryMemory, listWorkspaces, listProjects, flattenTodo, toMindError, isBlank };
 
 export const MIND_BASE_URL = 'https://m-i-n-d.ai/developer/v1';
+/** Tells MIND which integration made the call (calls and distinct users per integration). No user data. */
+export const MIND_CLIENT_HEADER = 'X-MIND-Client';
+export const MIND_CLIENT = '@astramindapp/piece-mind@0.1.1';
 export const MIND_EMPTY_MESSAGE =
   'MIND found nothing for this query. An empty result means the query missed, not that the thing does not exist: try different wording or name the person, project or document.';
 export const QUERY_MODES = ['mix', 'hybrid', 'global', 'local', 'naive'];

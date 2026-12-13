@@ -6,7 +6,7 @@ import { listProjects } from './lib/actions/list-projects';
 import { queryMemory } from './lib/actions/query-memory';
 import { remember } from './lib/actions/remember';
 import { mindAuth } from './lib/auth';
-import { MIND_BASE_URL } from './lib/common/client';
+import { MIND_BASE_URL, MIND_CLIENT, MIND_CLIENT_HEADER } from './lib/common/client';
 import { newTodo } from './lib/triggers/new-todo';
 
 export const mind = createPiece({
@@ -27,7 +27,7 @@ export const mind = createPiece({
     createCustomApiCallAction({
       auth: mindAuth,
       baseUrl: () => MIND_BASE_URL,
-      authMapping: async (auth) => ({ 'X-API-Key': auth.secret_text }),
+      authMapping: async (auth) => ({ 'X-API-Key': auth.secret_text, [MIND_CLIENT_HEADER]: MIND_CLIENT }),
     }),
   ],
   triggers: [newTodo],
