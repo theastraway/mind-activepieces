@@ -6,7 +6,8 @@ import { listProjects } from '../src/lib/actions/list-projects';
 import { queryMemory } from '../src/lib/actions/query-memory';
 import { remember } from '../src/lib/actions/remember';
 import { mindAuth } from '../src/lib/auth';
-import { MIND_EMPTY_MESSAGE } from '../src/lib/common/client';
+import { MIND_CLIENT, MIND_EMPTY_MESSAGE } from '../src/lib/common/client';
+import pkg from '../package.json';
 import { mind } from '../src/index';
 
 const auth = { secret_text: 'mind_test_key', type: 'SECRET_TEXT' };
@@ -49,6 +50,11 @@ describe('auth validation', () => {
     const request = spy.mock.calls[0][0];
     expect(request.url).toBe('https://m-i-n-d.ai/developer/v1/profile');
     expect(request.headers?.['X-API-Key']).toBe('mind_good');
+    expect(request.headers?.['X-MIND-Client']).toBe(`@astramindapp/piece-mind@${pkg.version}`);
+  });
+
+  it('identifies itself with the published package version', () => {
+    expect(MIND_CLIENT).toBe(`@astramindapp/piece-mind@${pkg.version}`);
   });
 
   it('rejects a key that /profile refuses', async () => {

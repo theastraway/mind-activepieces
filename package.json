@@ -1,6 +1,6 @@
 {
   "name": "@astramindapp/piece-mind",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "MIND piece for Activepieces: query memory, save private entries, load context, create to-dos, list projects, and a New To-do trigger.",
   "type": "commonjs",
