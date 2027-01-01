@@ -26,7 +26,7 @@ Then add a **MIND** step to a flow and connect it with a MIND API key. Get the k
 | **Get Context** | Loads soul, user, rules, priorities and recent activity, optionally steered by a task description. |
 | **Create To-do** | Adds a to-do to a project, picked from workspace and project dropdowns, with optional priority and due date. |
 | **List Projects** | Lists projects with their ids across your active workspaces, or in one workspace. |
-| **Custom API Call** | Any other [MIND Developer API](https://m-i-n-d.ai/developer) endpoint, with the key added for you. |
+| **Custom API Call** | Any other [MIND Developer API](https://docs.m-i-n-d.ai) endpoint, with the key added for you. |
 
 Every action is also available to Activepieces AI agents (`audience: both`).
 
